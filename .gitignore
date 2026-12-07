@@ -1,0 +1,10 @@
+.venv/
+.uv-cache/
+.test-tmp/
+__pycache__/
+*.py[cod]
+.env
+instance/*.db
+instance/test.db
+instance/*.sqlite
+instance/*.sqlite3

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="description" content="A calm, beginner-friendly guide to astronomy and fundamental physics.">
+  <title>AstroArchive — learn the universe</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="AstroArchive home">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span>astro<span class="brand-light">archive</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#explore">Explore</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#about">About</a>
+    </nav>
+    <div id="account-controls" class="account-controls">
+      <button class="button button-quiet" id="sign-in-button" type="button">Sign in</button>
+      <button class="button button-small" id="create-account-button" type="button">Create account</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A field guide for the curious</p>
+        <h1 id="hero-title">The universe,<br><em>one idea at a time.</em></h1>
+        <p class="hero-description">Start with a question. Follow the connections. Find your way through astronomy and the physics behind it.</p>
+        <a class="button button-primary" href="#explore">Start exploring <span aria-hidden="true">&#8594;</span></a>
+        <div class="hero-note"><span class="note-line"></span><span>Built for first-time explorers</span></div>
+      </div>
+      <div class="universe-art" aria-label="Illustration of a planet and its orbit" role="img">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-orbit orbit-three"></div>
+        <div class="planet"><span class="planet-ring"></span><span class="planet-light"></span></div>
+        <span class="art-star star-a"></span><span class="art-star star-b"></span>
+        <span class="art-star star-c"></span><span class="art-star star-d"></span>
+        <span class="art-star star-e"></span>
+        <div class="art-caption"><span class="caption-line"></span><span>OUR PLACE IN SPACE</span></div>
+      </div>
+      <div class="hero-bottomline"><span>01 / ASTRONOMY</span><span>02 / FUNDAMENTAL PHYSICS</span><span>03 / YOUR NEXT QUESTION</span></div>
+    </section>
+
+    <section class="explore-section section-wrap" id="explore" aria-labelledby="explore-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The learning library</p>
+          <h2 id="explore-title">Choose a place to begin.</h2>
+        </div>
+        <p class="section-aside">Short, connected introductions. No assumed background.</p>
+      </div>
+      <div class="library-toolbar">
+        <label class="search-field">
+          <span class="search-icon" aria-hidden="true">&#9906;</span>
+          <span class="visually-hidden">Search learning topics</span>
+          <input id="topic-search" type="search" placeholder="Search topics..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <p class="library-count"><span id="topic-count">0</span> FIELD NOTES</p>
+      </div>
+      <div id="topic-grid" class="topic-grid" aria-live="polite">
+        <p class="loading-message">Loading the library...</p>
+      </div>
+      <p id="topic-empty" class="empty-state" hidden>No topics match that search. Try a different word.</p>
+    </section>
+
+    <section id="detail-view" class="detail-view section-wrap" hidden aria-live="polite">
+      <button id="back-to-library" class="back-link" type="button"><span aria-hidden="true">&#8592;</span> Back to the library</button>
+      <div id="topic-detail"></div>
+    </section>
+
+    <section class="glossary-section section-wrap" id="glossary" aria-labelledby="glossary-title">
+      <div class="glossary-intro">
+        <p class="eyebrow">A small reference shelf</p>
+        <h2 id="glossary-title">Words worth knowing.</h2>
+        <p>Science has its own language. Look up a term, then follow it back to a topic.</p>
+      </div>
+      <div class="glossary-content">
+        <label class="search-field glossary-search">
+          <span class="search-icon" aria-hidden="true">&#9906;</span>
+          <span class="visually-hidden">Search glossary terms</span>
+          <input id="glossary-search" type="search" placeholder="Find a term..." autocomplete="off">
+        </label>
+        <div id="glossary-list" class="glossary-list" aria-live="polite">
+          <p class="loading-message">Loading the glossary...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="progress-section" class="progress-section section-wrap" hidden aria-labelledby="progress-title">
+      <div class="progress-heading">
+        <div><p class="eyebrow">Your field notes</p><h2 id="progress-title">Keep your place.</h2></div>
+        <p>Quiz results are saved to your account.</p>
+      </div>
+      <div id="progress-list" class="progress-list"></div>
+    </section>
+
+    <section class="about-section section-wrap" id="about" aria-labelledby="about-title">
+      <div class="about-number">A / A</div>
+      <div class="about-copy">
+        <p class="eyebrow">A note from the archive</p>
+        <h2 id="about-title">Curiosity is a good place to start.</h2>
+        <p>AstroArchive connects approachable explanations with trusted science resources. Each field note is a starting point, with links to NASA and NIST for readers ready to go further.</p>
+      </div>
+      <div class="about-side"><span class="about-rule"></span><p>Learn at your own pace.<br>Follow what interests you.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span></span><span>astro<span class="brand-light">archive</span></span></a>
+    <p>Made for the next question.</p>
+    <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+  </footer>
+
+  <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title">
+    <div class="dialog-topline"><span class="eyebrow">Your field notes</span><button id="close-auth" class="icon-button" type="button" aria-label="Close sign in dialog">&#10005;</button></div>
+    <h2 id="auth-title">Welcome back.</h2>
+    <p id="auth-description" class="dialog-description">Sign in to save your learning progress.</p>
+    <form id="auth-form">
+      <label for="username-input">Username</label>
+      <input id="username-input" name="username" autocomplete="username" minlength="3" maxlength="24" required>
+      <label for="password-input">Password</label>
+      <input id="password-input" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+      <p id="auth-error" class="form-error" role="alert" hidden></p>
+      <button id="auth-submit" class="button button-primary button-wide" type="submit">Sign in</button>
+    </form>
+    <p class="auth-switch"><span id="auth-switch-label">New to AstroArchive?</span> <button id="auth-switch" type="button">Create an account</button></p>
+    <p class="privacy-note">Your password is stored as a one-way hash. Never reuse a password from another account.</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
