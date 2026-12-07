@@ -1,10 +1,5 @@
 .venv/
-.uv-cache/
-.test-tmp/
 __pycache__/
-*.py[cod]
+*.pyc
 .env
-instance/*.db
-instance/test.db
-instance/*.sqlite
-instance/*.sqlite3
+instance/
