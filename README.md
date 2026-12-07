@@ -180,7 +180,7 @@ Suggested demo order: open a topic as a guest, follow a connected concept, searc
 
 ## GitHub and live deployment
 
-The project is ready to push to a GitHub repository. After creating an empty repository, run these commands from this folder and replace the URL with that repository's URL:
+With GitHub Desktop, open this folder as a repository, commit, and click **Publish repository**. With command-line Git instead, create an empty repository on GitHub, then run these commands from this folder and replace the URL with that repository's URL:
 
 ```powershell
 git init
@@ -193,13 +193,13 @@ git push -u origin main
 
 For a simple student deployment, PythonAnywhere can host a Flask app and provides SQLite to its accounts. See the [official Flask setup guide](https://help.pythonanywhere.com/pages/Flask/) and [database guide](https://help.pythonanywhere.com/pages/KindsOfDatabases/).
 
-1. Create a PythonAnywhere account and a new **manual configuration** web app.
+1. Create a PythonAnywhere account. On the **Web** tab, click **Add a new web app**, choose **Manual configuration**, and pick **Python 3.13**.
 2. In a Bash console, clone your GitHub repository and install the package:
 
    ```bash
    git clone https://github.com/YOUR-NAME/astroarchive.git
    cd astroarchive
-   python3 -m venv .venv
+   python3.13 -m venv .venv   # must match the web app's Python version
    . .venv/bin/activate
    pip install -r requirements.txt
    ```
